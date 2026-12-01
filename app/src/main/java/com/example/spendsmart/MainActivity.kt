@@ -15,6 +15,7 @@ import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
@@ -25,6 +26,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
 class MainActivity : ComponentActivity() {
+    private lateinit var rootContainer: FrameLayout
     private lateinit var webView: WebView
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
     private var pendingExportContent: String? = null
@@ -89,6 +91,9 @@ class MainActivity : ComponentActivity() {
         val insetsController = WindowInsetsControllerCompat(window, window.decorView)
         insetsController.isAppearanceLightStatusBars = !isDark
         insetsController.isAppearanceLightNavigationBars = !isDark
+        if (::rootContainer.isInitialized) {
+            rootContainer.setBackgroundColor(bgColor)
+        }
         if (::webView.isInitialized) {
             webView.setBackgroundColor(bgColor)
         }
@@ -218,6 +223,16 @@ class MainActivity : ComponentActivity() {
             addJavascriptInterface(AndroidBridge(), "AndroidBridge")
         }
 
+        rootContainer = FrameLayout(this).apply {
+            addView(
+                webView,
+                FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
+                )
+            )
+        }
+
         applySystemTheme(savedDark)
 
         val settings: WebSettings = webView.settings
@@ -228,13 +243,18 @@ class MainActivity : ComponentActivity() {
         settings.builtInZoomControls = false
         settings.displayZoomControls = false
 
-        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, windowInsets ->
-            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+        ViewCompat.setOnApplyWindowInsetsListener(rootContainer) { view, windowInsets ->
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            // Keep safe breathing room below status bar & front camera cutout
+            val extraTopPx = (8 * resources.displayMetrics.density).toInt()
+            view.setPadding(insets.left, insets.top + extraTopPx, insets.right, insets.bottom)
             windowInsets
         }
 
-        setContentView(webView)
+        setContentView(rootContainer)
+        ViewCompat.requestApplyInsets(rootContainer)
         webView.loadUrl("file:///android_asset/index.html")
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {

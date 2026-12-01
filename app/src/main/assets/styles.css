@@ -61,9 +61,11 @@ body {
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding: 1.25rem 1rem 3rem 1rem;
-    padding-top: max(1.25rem, env(safe-area-inset-top, 1.25rem));
-    padding-bottom: max(3rem, env(safe-area-inset-bottom, 3rem));
+    padding: 1.75rem 1rem 3.5rem 1rem;
+    padding-top: max(1.75rem, calc(env(safe-area-inset-top, 0px) + 1.1rem));
+    padding-bottom: max(3.5rem, calc(env(safe-area-inset-bottom, 0px) + 2rem));
+    padding-left: max(1rem, env(safe-area-inset-left, 1rem));
+    padding-right: max(1rem, env(safe-area-inset-right, 1rem));
     position: relative;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
@@ -1785,4 +1787,72 @@ html[data-theme="dark"] .month-chip.selected {
     background: rgba(56, 189, 248, 0.22);
     border-color: var(--accent);
     color: var(--accent);
+}
+
+
+/* ===== Enhanced Mobile Responsive & Safe-Area Polish ===== */
+@media (max-width: 420px) {
+    .header-brand {
+        gap: 0.65rem;
+    }
+
+    .brand-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+    }
+
+    header h1 {
+        font-size: 1.65rem;
+    }
+
+    .brand-badge {
+        font-size: 0.72rem;
+        padding: 0.16rem 0.55rem;
+    }
+
+    .icon-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        font-size: 1.05rem;
+    }
+
+    .glass-panel {
+        padding: 1rem;
+    }
+
+    .expense-item {
+        padding: 0.85rem 0.75rem;
+        gap: 0.55rem;
+    }
+
+    .pay-btn,
+    .edit-btn,
+    .delete-btn {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+@media (max-width: 360px) {
+    header h1 {
+        font-size: 1.45rem;
+    }
+
+    .list-toolbar {
+        flex-direction: column;
+    }
+
+    .input-row {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-box h3 {
+        font-size: 0.66rem;
+    }
+
+    .summary-box h2 {
+        font-size: 0.94rem;
+    }
 }
