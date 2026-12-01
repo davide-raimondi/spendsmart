@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/davide23567/SpendSmart/raw/main/spendsmart.apk">
+  <a href="https://github.com/davide-raimondi/spendsmart/raw/main/spendsmart.apk">
     <img src="https://img.shields.io/badge/SCARICA%20APK-v1.1%20Android-0284C7?style=for-the-badge&logo=android&logoColor=white" alt="Scarica APK SpendSmart" />
   </a>
   <a href="https://www.instagram.com/davide.raimondi94">
@@ -31,7 +31,7 @@
 
 Puoi installare subito **SpendSmart v1.1** sul tuo smartphone Android senza bisogno di configurare ambienti di sviluppo:
 
-👉 **[Scarica SpendSmart APK pronto all'uso (spendsmart.apk)](https://github.com/davide23567/SpendSmart/raw/main/spendsmart.apk)**
+👉 **[Scarica SpendSmart APK pronto all'uso (spendsmart.apk)](https://github.com/davide-raimondi/spendsmart/raw/main/spendsmart.apk)**
 
 1. Scarica il file `spendsmart.apk` direttamente sul tuo smartphone.
 2. Apri il file scaricato e tocca **Installa** (autorizza se richiesto l'installazione da browser/fonti sconosciute).
@@ -121,11 +121,11 @@ SpendSmart/
 ## 🚀 Come Eseguire e Compilare il Progetto
 
 ### 1. Installazione APK sul telefono (Consigliato)
-Scarica direttamente [spendsmart.apk](https://github.com/davide23567/SpendSmart/raw/main/spendsmart.apk) e installalo sul tuo smartphone Android.
+Scarica direttamente [spendsmart.apk](https://github.com/davide-raimondi/spendsmart/raw/main/spendsmart.apk) e installalo sul tuo smartphone Android.
 
 ### 2. Test Rapido nel Browser
 ```bash
-git clone https://github.com/davide23567/SpendSmart.git
+git clone https://github.com/davide-raimondi/spendsmart.git
 ```
 Apri `app/src/main/assets/index.html` con qualsiasi browser moderno.
 
@@ -143,7 +143,7 @@ Apri `app/src/main/assets/index.html` con qualsiasi browser moderno.
 ## 🤝 Crediti e Contatti
 
 Progettata e sviluppata da **Davide Raimondi**.
-- **GitHub**: [@davide23567](https://github.com/davide23567)
+- **GitHub**: [@davide-raimondi](https://github.com/davide-raimondi)
 - **Instagram**: [@davide.raimondi94](https://www.instagram.com/davide.raimondi94)
 
 ---
