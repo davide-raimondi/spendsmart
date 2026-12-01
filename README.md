@@ -5,12 +5,12 @@
 </p>
 
 <p align="center">
-  <strong>Monitora le spese quotidiane, gestisci il budget e tieni sotto controllo le scadenze mensili in un singolo tocco.</strong>
+  <strong>Monitora le spese quotidiane, gestisci il budget mensile, ricevi notifiche di scadenza e controlla le spese ricorrenti in un singolo tocco.</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/davide23567/SpendSmart/raw/main/spendsmart.apk">
-    <img src="https://img.shields.io/badge/SCARICA%20APK-Download%20Diretto%20Android-38BDF8?style=for-the-badge&logo=android&logoColor=white" alt="Scarica APK SpendSmart" />
+    <img src="https://img.shields.io/badge/SCARICA%20APK-v1.1%20Android-38BDF8?style=for-the-badge&logo=android&logoColor=white" alt="Scarica APK SpendSmart" />
   </a>
   <a href="https://www.instagram.com/davide.raimondi94">
     <img src="https://img.shields.io/badge/Instagram-@davide.raimondi94-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram Davide Raimondi" />
@@ -18,6 +18,7 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Version-1.1-38bdf8?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/Platform-Android%20%7C%20Web-blue?style=flat-square" alt="Platform" />
   <img src="https://img.shields.io/badge/Language-Kotlin%20%2F%20JavaScript-orange?style=flat-square" alt="Language" />
   <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-emerald?style=flat-square" alt="Privacy" />
@@ -28,72 +29,67 @@
 
 ## 📲 Download Diretto APK per Android
 
-Puoi installare subito **SpendSmart** sul tuo smartphone Android senza bisogno di configurare ambienti di sviluppo:
+Puoi installare subito **SpendSmart v1.1** sul tuo smartphone Android senza bisogno di configurare ambienti di sviluppo:
 
 👉 **[Scarica SpendSmart APK pronto all'uso (spendsmart.apk)](https://github.com/davide23567/SpendSmart/raw/main/spendsmart.apk)**
 
 1. Scarica il file `spendsmart.apk` direttamente sul tuo smartphone.
 2. Apri il file scaricato e tocca **Installa** (autorizza se richiesto l'installazione da browser/fonti sconosciute).
-3. Apri l'app e gestisci le tue uscite mensili con la nuova interfaccia grafica rinnovata!
+3. Apri l'app e inizia subito a tracciare spese, budget e scadenze!
 
 ---
 
 ## 📖 Panoramica
 
-**SpendSmart** è un'applicazione Android ibrida, lightweight e moderna progettata per semplificare radicalmente la gestione finanziaria personale. A differenza delle complesse app bancarie tradizionali, SpendSmart elimina ogni frizione: non richiede registrazione, non invia dati all'esterno ed è ottimizzata per consentire l'inserimento e il controllo delle spese in **1-tap**.
+**SpendSmart** è un'applicazione Android ibrida, leggera e 100% offline-first progettata per semplificare la gestione finanziaria personale. Non richiede registrazione, non invia dati all'esterno ed è ottimizzata per gestire spese e scadenze in **1-tap**.
 
-Combina la fluidità di una UI moderna in **Glassmorphism ad alta definizione** con l'affidabilità di un wrapper nativo **Android (Kotlin)** edge-to-edge.
+Combina un'interfaccia moderna in **Glassmorphism** con un wrapper nativo **Android (Kotlin)** edge-to-edge dotato di notifiche locali giornaliere e backup su file.
 
 ---
 
 ## ✨ Funzionalità Principali
 
-- ⚡ **1-Tap Action:** Segna una spesa come *Pagata* o *Da Pagare* con un solo tocco sul display.
-- 📅 **Navigazione Mensile Dinamica:** Scorri facilmente tra mesi passati, presenti e futuri con ricalcolo immediato dei totali.
-- 📊 **Dashboard Finanziaria & Progress Bar:** 
-  - **Totale Mese:** Somma complessiva delle uscite preventivate.
-  - **Pagate:** Ammontare già saldato con barra verde smeraldo.
-  - **Da Pagare:** Importo rimanente da saldare.
-  - **Barra di avanzamento animata:** Effetto shimmer con percentuale grafica di completamento.
-- 🔁 **Spese Fisse e Ricorrenti Avanzate:**
-  - Configura spese continuative (es. *Affitto*, *Netflix*, *Palestra*).
-  - Modalità **Periodo** (*Da Mese* a *A Mese* o senza data di scadenza).
-  - Modalità **Mesi Specifici** (per spese bimestrali, trimestrali o annuali come bollette e assicurazioni).
-- 🔍 **Filtri Intelligenti:**
-  - `Tutte`: Panoramica completa del mese.
-  - `Da Pagare`: Focus sulle uscite ancora da saldare.
-  - `⚠️ Scadute`: Rilevamento immediato dei pagamenti oltre il giorno prefissato con allerta visiva.
-  - `Pagate`: Archivio delle spese già regolate.
-- ↩️ **Undo / Annulla Istantaneo:** Notifica toast floating con pulsante *"Annulla"* per ripristinare qualsiasi eliminazione involontaria.
-- ✏️ **Modifica e Personalizzazione:** Modale intuitiva per correggere importi, giorni di scadenza o parametri di ricorrenza.
-- 🔒 **100% Privacy & Offline-First:** Tutti i dati risiedono esclusivamente nel dispositivo (`LocalStorage`). Nessun tracking, nessuna pubblicità, nessun server remoto.
+- ⚡ **1-Tap Action:** Segna una spesa come *Pagata* o *Da Pagare* con un solo tocco.
+- 🔔 **Notifiche Locali di Scadenza (Android):**
+  - Promemoria giornaliero configurabile all'orario preferito dal pannello **⚙️ Impostazioni & Backup**.
+  - Avvisa automaticamente per le spese in scadenza oggi o già scadute (con ripristino automatico dopo il riavvio del dispositivo) e include un pulsante **Prova Notifica**.
+- 💰 **Budget Mensile & Saldo Rimanente:**
+  - Imposta il tuo budget/entrate mensili direttamente dalla dashboard per monitorare in tempo reale il saldo rimanente o l'eventuale sforamento.
+- 🏷️ **Categorie, Note & Grafico Distribuzione:**
+  - Classifica ogni spesa (*🏠 Casa*, *⚡ Bollette*, *📱 Abbonamenti*, *🚗 Trasporti*, *🛒 Spesa*, *🎯 Altro*) con note opzionali e barra grafica delle percentuali nella dashboard.
+- 📅 **Navigazione Mensile Dinamica & "Torna a oggi":** Scorri tra mesi passati, presenti e futuri con ricalcolo immediato dei totali e pulsante rapido per tornare al mese corrente.
+- 📊 **Dashboard Finanziaria & Progress Bar:**
+  - **Totale Mese**, **Pagate**, **Da Pagare** e barra di avanzamento animata con percentuale di completamento.
+- 🔁 **Spese Fisse e Ricorrenti Avanzate (con Gestione Storico):**
+  - Modalità **Periodo** (*Da Mese* a *A Mese* o *Senza scadenza*) e **Mesi Specifici** (bimestrali, trimestrali, annuali).
+  - Quando modifichi o elimini una spesa ricorrente, puoi scegliere se applicare la variazione **solo da questo mese in poi** (preservando i mesi passati) oppure **a tutti i mesi**.
+- 🔍 **Ricerca, Filtri Intelligenti & Ordinamento:**
+  - Filtri rapidi (`Tutte`, `Da Pagare`, `⚠️ Scadute`, `Pagate`), barra di ricerca per nome/nota/categoria e ordinamento (`Manuale`, `Scadenza`, `Importo ↓`, `Da pagare`).
+  - **Riordino Drag & Drop anche su Touch (Mobile):** trascina la maniglia `⠿` per riordinare le spese direttamente dallo smartphone.
+- 💾 **Backup, Export & Import Offline (JSON / CSV):**
+  - Esporta e ripristina un backup completo in **`.json`** oppure esporta il riepilogo del mese corrente in **`.csv`** compatibile con Excel.
+- ↩️ **Undo / Annulla Istantaneo:** Toast floating con pulsante *"Annulla"* per ripristinare eliminazioni o marcature involontarie.
+- 🔒 **100% Privacy & Offline-First:** Tutti i dati risiedono esclusivamente sul dispositivo. Nessun permesso `INTERNET`, nessun tracking, nessuna pubblicità.
 
 ---
 
-## 🎨 Grafica Rinnovata & Design System
+## 🎨 Design System
 
-- **Tema Scuro Obsidian:** Palette cromatica curata su toni ardesia/notte profonda (`#0b0f19`) con accenti ciano elettrico (`#38bdf8`), verde smeraldo (`#10b981`) e indaco (`#818cf8`).
-- **Glassmorphism Premium:** Schede semitrasparenti con sfocatura dinamica dello sfondo (`backdrop-filter: blur(20px) saturate(180%)`), bordi luminosi e riflessi interni.
-- **Mesh Ambientale Dinamico:** Sfumature fluorescenti animate sullo sfondo che donano profondità e un feeling moderno da app fintech.
-- **Tipografia di Precisione:** Google Font *Inter* con cifre tabulari per l'allineamento perfetto dei bilanci finanziari.
-- **Feedback & Micro-Animazioni:** Transizioni fluide su pulsanti, swipe, switch in stile iOS e stati di pagamento.
-- **Edge-to-Edge Nativo:** Perfetta integrazione immersiva con la barra di stato e la barra di navigazione di Android (`WindowCompat`).
+- **Tema Scuro Obsidian Slate:** Palette su toni ardesia profondi (`#0f172a`) con accenti ciano elettrico (`#38bdf8`), verde smeraldo (`#10b981`) e ambra (`#f59e0b`).
+- **Glassmorphism:** Schede semitrasparenti (`backdrop-filter: blur(20px) saturate(180%)`), bordi luminosi e mesh ambientale animata.
+- **Edge-to-Edge Nativo:** Gestione completa degli inset di sistema (`WindowInsetsCompat`) e navigazione *Indietro* Android (`OnBackPressedDispatcher`) integrata con le modali dell'app.
 
 ---
 
 ## 🛠️ Architettura e Stack Tecnologico
 
 ### Frontend (Web Core)
-- **HTML5:** Struttura semantica, accessibility e navigazione touch.
-- **CSS3:** Custom Properties (variabili CSS), layout responsive Flexbox/Grid, animazioni keyframe e glassmorphism.
-- **JavaScript (Vanilla ES6+):** Logica di calcolo dei bilanci, gestione dello stato, persistenza dati e gestione eventi senza framework pesanti.
+- **HTML5 / CSS3 / Vanilla JS (ES6+):** zero dipendenze esterne, caricamento istantaneo completamente offline.
 
-### Applicazione Android
-- **Linguaggio:** Kotlin
-- **Architettura:** Single-Activity (`MainActivity.kt`) con `Android WebView` ad alte prestazioni.
-- **UI System:** AndroidX Core, `WindowCompat` per supporto immersivo a schermo intero.
-- **Build System:** Gradle (Kotlin DSL - `build.gradle.kts`) con Version Catalog (`gradle/libs.versions.toml`).
-- **Asset Branding:** Icone adattive mipmap generate su tutte le densità (mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi).
+### Applicazione Android (Kotlin)
+- **Single-Activity (`MainActivity.kt`):** `Android WebView` + `@JavascriptInterface` (`AndroidBridge`) per salvataggio nativo di file (`CreateDocument`), file picker (`ACTION_OPEN_DOCUMENT`), sincronizzazione dati e notifiche.
+- **Notifiche Locali:** `ReminderScheduler.kt`, `DueReminderEvaluator.kt`, `DueReminderReceiver.kt` e `BootReceiver.kt` basati su `AlarmManager` e `NotificationCompat`.
+- **Build System:** Gradle Kotlin DSL (`build.gradle.kts`) con Version Catalog (`gradle/libs.versions.toml`), `minSdk = 24`, `targetSdk = 36`.
 
 ---
 
@@ -101,22 +97,27 @@ Combina la fluidità di una UI moderna in **Glassmorphism ad alta definizione** 
 
 ```text
 SpendSmart/
-├── spendsmart.apk           # APK Android pronto per l'installazione diretta
+├── spendsmart.apk                                # APK Android v1.1 pronto all'installazione
 ├── app/
 │   ├── src/
 │   │   ├── main/
-│   │   │   ├── assets/              # Interfaccia Web Core
-│   │   │   │   ├── index.html       # Markup applicazione
-│   │   │   │   ├── styles.css       # Design System & Glassmorphism
-│   │   │   │   ├── script.js        # Logica di business & LocalStorage
-│   │   │   │   └── logo.png         # Logo ufficiale
-│   │   │   ├── java/                # Codice sorgente nativo Kotlin
-│   │   │   │   └── com/example/spendsmart/MainActivity.kt
-│   │   │   └── res/                 # Icone vettoriali e mipmap adattive
-│   │   └── AndroidManifest.xml
+│   │   │   ├── assets/                           # Interfaccia Web Core (100% offline)
+│   │   │   │   ├── index.html                    # Markup applicazione e modali
+│   │   │   │   ├── styles.css                    # Design System & Glassmorphism
+│   │   │   │   ├── script.js                     # Logica di business, LocalStorage & Bridge
+│   │   │   │   └── logo.png                      # Logo ufficiale
+│   │   │   ├── java/com/example/spendsmart/      # Codice nativo Kotlin
+│   │   │   │   ├── MainActivity.kt               # WebView, Insets, Back Dispatcher & AndroidBridge
+│   │   │   │   ├── ReminderScheduler.kt          # Gestione AlarmManager & NotificationChannel
+│   │   │   │   ├── DueReminderEvaluator.kt       # Calcolo scadenze giornaliere/arretrate
+│   │   │   │   ├── DueReminderReceiver.kt        # BroadcastReceiver notifiche giornaliere
+│   │   │   │   └── BootReceiver.kt               # Ripristino notifiche al riavvio
+│   │   │   ├── res/                              # Icone adattive mipmap e temi
+│   │   │   └── AndroidManifest.xml
+│   │   └── test/java/com/example/spendsmart/     # Unit test JUnit
 │   └── build.gradle.kts
 ├── gradle/
-│   └── libs.versions.toml           # Gestione dipendenze centralizzata
+│   └── libs.versions.toml
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── README.md
@@ -124,30 +125,21 @@ SpendSmart/
 
 ---
 
-## 🚀 Come Eseguire il Progetto
+## 🚀 Come Eseguire e Compilare il Progetto
 
-### 1. Installazione APK sul telefono (Metodo Consigliato)
-Scarica direttamente il file [spendsmart.apk](https://github.com/davide23567/SpendSmart/raw/main/spendsmart.apk) e installalo sul tuo smartphone Android.
+### 1. Installazione APK sul telefono (Consigliato)
+Scarica direttamente [spendsmart.apk](https://github.com/davide23567/SpendSmart/raw/main/spendsmart.apk) e installalo sul tuo smartphone Android.
 
 ### 2. Test Rapido nel Browser
-Puoi testare l'interfaccia immediatamente aprendo il file web in locale:
-1. Clona il repository:
-   ```bash
-   git clone https://github.com/davide23567/SpendSmart.git
-   ```
-2. Apri `app/src/main/assets/index.html` con qualsiasi browser (Chrome, Edge, Firefox, Safari).
+```bash
+git clone https://github.com/davide23567/SpendSmart.git
+```
+Apri `app/src/main/assets/index.html` con qualsiasi browser moderno.
 
-### 3. Esecuzione su Dispositivo o Emulatore Android via Studio
-1. Apri **Android Studio**.
-2. Seleziona **Open** e scegli la cartella principale del progetto `SpendSmart`.
-3. Attendi il completamento della sincronizzazione di Gradle.
-4. Collega uno smartphone Android (con debug USB abilitato) o avvia un emulatore AVD.
-5. Clicca su **Run** (o premi `Shift + F10`).
-
-### 4. Generazione APK da Riga di Comando
+### 3. Build & Test da Riga di Comando
 ```powershell
-# Su Windows:
-.\gradlew.bat assembleDebug
+# Esegui gli unit test e genera l'APK debug su Windows:
+.\gradlew.bat testDebugUnitTest assembleDebug
 
 # L'APK generato sarà disponibile in:
 # app/build/outputs/apk/debug/app-debug.apk

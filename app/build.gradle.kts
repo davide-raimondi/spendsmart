@@ -9,8 +9,8 @@ android {
         applicationId = "com.example.spendsmart"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     buildTypes {
@@ -42,6 +42,7 @@ dependencies {
 
   // Local tests
   testImplementation(libs.junit)
+  testImplementation("org.json:json:20240303")
   androidTestImplementation(libs.androidx.test.core)
   androidTestImplementation(libs.androidx.test.ext.junit)
   androidTestImplementation(libs.androidx.test.runner)

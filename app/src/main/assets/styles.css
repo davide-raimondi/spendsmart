@@ -1230,3 +1230,329 @@ header h1 {
         align-items: flex-start;
     }
 }
+
+
+/* ===== Header Actions & Today Pill ===== */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    font-size: 1.15rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.icon-btn:hover {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: rgba(56, 189, 248, 0.45);
+    transform: rotate(20deg) scale(1.05);
+}
+
+.month-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.today-pill {
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: var(--radius-pill);
+    padding: 0.16rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.today-pill:hover {
+    background: rgba(56, 189, 248, 0.28);
+}
+
+/* ===== Budget Row ===== */
+.budget-row {
+    margin-top: 0.9rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.budget-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.budget-info strong {
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.budget-remaining {
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.budget-remaining.positive {
+    color: var(--success-light);
+}
+
+.budget-remaining.negative {
+    color: var(--danger);
+}
+
+.budget-edit-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.budget-edit-btn:hover {
+    background: rgba(56, 189, 248, 0.2);
+}
+
+/* ===== Category Breakdown Chart ===== */
+.category-chart-section {
+    margin-top: 0.85rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.category-bar {
+    display: flex;
+    width: 100%;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.65);
+    gap: 2px;
+    margin-bottom: 0.6rem;
+}
+
+.category-bar-segment {
+    height: 100%;
+    transition: width 0.4s ease;
+    min-width: 4px;
+}
+
+.category-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+}
+
+.category-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.category-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ===== List Toolbar (Search & Sort) ===== */
+.list-toolbar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.58rem 0.8rem;
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 0.84rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.search-input:focus {
+    border-color: var(--accent);
+}
+
+.sort-select {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.58rem 0.65rem;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.sort-select option,
+.input-group select option {
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+/* ===== Expense Category Badge & Note ===== */
+.expense-cat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.7rem;
+    padding: 0.18rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+}
+
+.expense-note {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== Touch Dragging State ===== */
+.drag-handle {
+    touch-action: none;
+    padding: 0.3rem 0.15rem;
+}
+
+.expense-item.touch-dragging {
+    opacity: 0.85;
+    transform: scale(1.02);
+    border-color: var(--accent);
+    box-shadow: 0 12px 28px rgba(56, 189, 248, 0.35);
+    z-index: 20;
+    position: relative;
+}
+
+/* ===== Modal Helpers (Scope & Backup) ===== */
+.modal-desc {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin-bottom: 1.1rem;
+}
+
+.scope-actions,
+.backup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.import-label {
+    text-align: center;
+    display: block;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.7rem 1.2rem;
+    border-radius: var(--radius-md);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+}
+
+#edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+
+/* ===== Settings & Notification Controls ===== */
+.settings-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.settings-subtitle {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.compact-desc {
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
+}
+
+.settings-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 1rem 0;
+}
+
+.reminder-controls {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.65rem;
+    margin-top: 0.2rem;
+}
+
+.reminder-controls .input-group {
+    flex: 1;
+}
+
+.reminder-controls .btn-secondary {
+    padding: 0.78rem 1rem;
+    white-space: nowrap;
+}
+
+.reminder-note {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-style: italic;
+}

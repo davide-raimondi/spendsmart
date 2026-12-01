@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>SpendSmart: Spese in 1-tap</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="logo.png" type="image/png">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,9 +12,9 @@
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
     </div>
-    
+
     <div class="app-container">
-        <header>
+        <header class="app-header">
             <div class="header-brand">
                 <img src="logo.png" alt="SpendSmart Logo" class="brand-logo">
                 <div class="brand-text">
@@ -23,18 +22,22 @@
                     <p class="brand-badge"><span class="pulse-dot"></span>Spese in 1-tap</p>
                 </div>
             </div>
+            <button id="open-backup-btn" class="icon-btn" title="Backup & Esporta Dati" aria-label="Backup e Dati">⚙️</button>
         </header>
 
         <!-- Month Navigation -->
         <div class="glass-panel month-nav">
             <button id="prev-month" class="nav-btn" title="Mese precedente">‹</button>
-            <div class="month-display">
-                <span class="month-icon">📅</span>
-                <span id="current-month-label">Ottobre 2026</span>
+            <div class="month-center">
+                <div class="month-display">
+                    <span class="month-icon">📅</span>
+                    <span id="current-month-label">Ottobre 2026</span>
+                </div>
+                <button id="today-btn" class="today-pill hidden" type="button">Torna a oggi</button>
             </div>
             <button id="next-month" class="nav-btn" title="Mese successivo">›</button>
         </div>
-        
+
         <!-- Summary -->
         <div class="glass-panel summary-section">
             <div class="summary-grid">
@@ -60,10 +63,26 @@
                     <h2 id="total-unpaid">0.00 €</h2>
                 </div>
             </div>
+
             <div class="progress-bar-container">
                 <div id="payment-progress" class="progress-bar"></div>
             </div>
             <p class="progress-label"><span id="progress-pct">0</span>% completato</p>
+
+            <!-- Monthly Budget Bar -->
+            <div class="budget-row" id="budget-row">
+                <div class="budget-info" id="budget-display">
+                    <span class="budget-label">💰 Budget mensile: <strong id="budget-value">Non impostato</strong></span>
+                    <span class="budget-remaining hidden" id="budget-remaining"></span>
+                </div>
+                <button type="button" id="edit-budget-btn" class="budget-edit-btn">Imposta</button>
+            </div>
+
+            <!-- Category Breakdown Chart -->
+            <div id="category-chart-section" class="category-chart-section hidden">
+                <div class="category-bar" id="category-bar"></div>
+                <div class="category-legend" id="category-legend"></div>
+            </div>
         </div>
 
         <!-- Add Expense Form -->
@@ -80,7 +99,22 @@
                         <input type="number" id="expense-due-day" placeholder="Giorno Scadenza" min="1" max="31">
                     </div>
                 </div>
-                
+                <div class="input-row">
+                    <div class="input-group">
+                        <select id="expense-category" aria-label="Categoria">
+                            <option value="casa">🏠 Casa</option>
+                            <option value="bollette">⚡ Bollette</option>
+                            <option value="abbonamenti">📱 Abbonamenti</option>
+                            <option value="trasporti">🚗 Trasporti</option>
+                            <option value="spesa">🛒 Spesa</option>
+                            <option value="altro" selected>🎯 Altro</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="expense-note" placeholder="Note (opzionale)" maxlength="120">
+                    </div>
+                </div>
+
                 <!-- Recurring Toggle -->
                 <div class="recurring-section">
                     <label class="toggle-label">
@@ -90,13 +124,13 @@
                             <span class="toggle-slider"></span>
                         </div>
                     </label>
-                    
+
                     <div id="recurring-options" class="recurring-options hidden">
                         <div class="recurring-mode-tabs">
                             <button type="button" class="tab-btn active" data-mode="range">Periodo</button>
                             <button type="button" class="tab-btn" data-mode="custom">Mesi Specifici</button>
                         </div>
-                        
+
                         <!-- Range Mode -->
                         <div id="range-mode" class="recurring-mode">
                             <div class="range-row">
@@ -117,7 +151,7 @@
                                 </div>
                             </label>
                         </div>
-                        
+
                         <!-- Custom Months Mode -->
                         <div id="custom-mode" class="recurring-mode hidden">
                             <div class="months-grid" id="months-grid">
@@ -126,7 +160,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <button type="submit" class="btn-primary" id="submit-btn">+ Aggiungi Spesa</button>
             </form>
         </div>
@@ -142,6 +176,17 @@
                     <button class="filter-btn" data-filter="paid">Pagate</button>
                 </div>
             </div>
+
+            <div class="list-toolbar">
+                <input type="search" id="search-input" class="search-input" placeholder="🔍 Cerca spesa o nota...">
+                <select id="sort-select" class="sort-select" aria-label="Ordina per">
+                    <option value="manual">↕️ Manuale</option>
+                    <option value="due">📅 Scadenza</option>
+                    <option value="cost-desc">💶 Importo ↓</option>
+                    <option value="unpaid-first">⏳ Da pagare</option>
+                </select>
+            </div>
+
             <ul id="expense-list">
                 <!-- Expenses will be dynamically added here -->
             </ul>
@@ -175,7 +220,22 @@
                         <input type="number" id="edit-due-day" placeholder="Giorno Scadenza" min="1" max="31">
                     </div>
                 </div>
-                
+                <div class="input-row">
+                    <div class="input-group">
+                        <select id="edit-category" aria-label="Categoria">
+                            <option value="casa">🏠 Casa</option>
+                            <option value="bollette">⚡ Bollette</option>
+                            <option value="abbonamenti">📱 Abbonamenti</option>
+                            <option value="trasporti">🚗 Trasporti</option>
+                            <option value="spesa">🛒 Spesa</option>
+                            <option value="altro">🎯 Altro</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="edit-note" placeholder="Note (opzionale)" maxlength="120">
+                    </div>
+                </div>
+
                 <div class="recurring-section">
                     <label class="toggle-label">
                         <span class="toggle-text">Spesa Fissa / Ricorrente</span>
@@ -213,12 +273,86 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="modal-actions">
                     <button type="button" id="cancel-edit" class="btn-secondary">Annulla</button>
                     <button type="submit" class="btn-primary">Salva</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Recurring Scope Modal -->
+    <div id="scope-modal" class="modal-overlay hidden">
+        <div class="modal glass-panel">
+            <h3 id="scope-modal-title">Applica modifica</h3>
+            <p id="scope-modal-desc" class="modal-desc"></p>
+            <div class="scope-actions">
+                <button type="button" id="scope-future-btn" class="btn-primary">Da questo mese in poi</button>
+                <button type="button" id="scope-all-btn" class="btn-secondary">Tutti i mesi (anche passati)</button>
+                <button type="button" id="scope-cancel-btn" class="btn-ghost">Annulla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Budget Modal -->
+    <div id="budget-modal" class="modal-overlay hidden">
+        <div class="modal glass-panel">
+            <h3>Budget Mensile</h3>
+            <p class="modal-desc">Imposta il tuo budget o le entrate del mese per monitorare il saldo rimanente.</p>
+            <form id="budget-form">
+                <div class="input-group">
+                    <input type="number" id="budget-input" placeholder="Es. 1500.00 (€) - lascia vuoto per rimuovere" step="0.01" min="0">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-budget" class="btn-secondary">Annulla</button>
+                    <button type="submit" class="btn-primary">Salva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Backup & Data Modal -->
+    <div id="backup-modal" class="modal-overlay hidden">
+        <div class="modal glass-panel">
+            <h3>⚙️ Impostazioni & Backup</h3>
+
+            <div class="settings-block">
+                <h4 class="settings-subtitle">🔔 Notifiche Scadenze</h4>
+                <p class="modal-desc compact-desc">Ricevi un promemoria giornaliero locale per le spese in scadenza oggi o scadute.</p>
+                <label class="toggle-label compact">
+                    <span class="toggle-text">Promemoria giornaliero</span>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="reminder-enabled" class="toggle-input">
+                        <span class="toggle-slider"></span>
+                    </div>
+                </label>
+                <div class="reminder-controls" id="reminder-controls">
+                    <div class="input-group">
+                        <label for="reminder-time">Orario notifica</label>
+                        <input type="time" id="reminder-time" value="09:00">
+                    </div>
+                    <button type="button" id="test-reminder-btn" class="btn-secondary">🔔 Prova</button>
+                </div>
+                <p id="reminder-web-note" class="reminder-note hidden">Disponibile solo sull'app Android installata.</p>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <div class="settings-block">
+                <h4 class="settings-subtitle">💾 Backup & Esportazione</h4>
+                <p class="modal-desc compact-desc">I tuoi dati sono salvati al 100% offline su questo dispositivo.</p>
+                <div class="backup-actions">
+                    <button type="button" id="export-json-btn" class="btn-primary">💾 Esporta Backup Completo (.json)</button>
+                    <button type="button" id="export-csv-btn" class="btn-secondary">📊 Esporta Mese Corrente (.csv)</button>
+                    <label for="import-json-input" class="btn-secondary import-label">📂 Importa Backup (.json)</label>
+                    <input type="file" id="import-json-input" accept=".json,application/json" class="hidden">
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="close-backup-btn" class="btn-ghost" style="width: 100%;">Chiudi</button>
+            </div>
         </div>
     </div>
 

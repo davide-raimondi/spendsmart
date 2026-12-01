@@ -1,25 +1,197 @@
 package com.example.spendsmart
 
+import android.Manifest
+import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.webkit.JavascriptInterface
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
+    private var filePathCallback: ValueCallback<Array<Uri>>? = null
+    private var pendingExportContent: String? = null
+    private var pendingReminderAction: (() -> Unit)? = null
+
+    private val notificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            val action = pendingReminderAction
+            pendingReminderAction = null
+            if (granted) {
+                action?.invoke()
+            } else {
+                notifyJsReminderStatus(false, ReminderScheduler.getHour(this), ReminderScheduler.getMinute(this), true)
+            }
+        }
+
+    private val fileChooserLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val uris = if (result.resultCode == Activity.RESULT_OK) {
+                val uri = result.data?.data
+                if (uri != null) arrayOf(uri) else null
+            } else {
+                null
+            }
+            filePathCallback?.onReceiveValue(uris)
+            filePathCallback = null
+        }
+
+    private val createDocumentLauncher =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri ->
+            val content = pendingExportContent
+            pendingExportContent = null
+            if (uri != null && content != null) {
+                try {
+                    contentResolver.openOutputStream(uri)?.use { out ->
+                        out.write(content.toByteArray(Charsets.UTF_8))
+                    }
+                    webView.post {
+                        webView.evaluateJavascript(
+                            "window.onAndroidExportResult && window.onAndroidExportResult(true);",
+                            null
+                        )
+                    }
+                } catch (_: Exception) {
+                    webView.post {
+                        webView.evaluateJavascript(
+                            "window.onAndroidExportResult && window.onAndroidExportResult(false);",
+                            null
+                        )
+                    }
+                }
+            }
+        }
+
+    private fun withNotificationPermission(action: () -> Unit) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val granted = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                pendingReminderAction = action
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                return
+            }
+        }
+        action()
+    }
+
+    private fun notifyJsReminderStatus(enabled: Boolean, hour: Int, minute: Int, denied: Boolean = false) {
+        webView.post {
+            webView.evaluateJavascript(
+                "window.onAndroidReminderStatus && window.onAndroidReminderStatus($enabled, $hour, $minute, $denied);",
+                null
+            )
+        }
+    }
+
+    inner class AndroidBridge {
+        @JavascriptInterface
+        fun saveFile(filename: String, content: String) {
+            runOnUiThread {
+                pendingExportContent = content
+                createDocumentLauncher.launch(filename)
+            }
+        }
+
+        @JavascriptInterface
+        fun syncExpenses(expensesJson: String, paymentsJson: String) {
+            ReminderScheduler.syncData(applicationContext, expensesJson, paymentsJson)
+        }
+
+        @JavascriptInterface
+        fun getReminderSettings(): String {
+            val enabled = ReminderScheduler.isEnabled(applicationContext)
+            val hour = ReminderScheduler.getHour(applicationContext)
+            val minute = ReminderScheduler.getMinute(applicationContext)
+            return """{"enabled":$enabled,"hour":$hour,"minute":$minute}"""
+        }
+
+        @JavascriptInterface
+        fun setReminders(enabled: Boolean, hour: Int, minute: Int) {
+            runOnUiThread {
+                if (!enabled) {
+                    ReminderScheduler.saveAndApply(applicationContext, false, hour, minute)
+                    notifyJsReminderStatus(false, hour, minute)
+                } else {
+                    withNotificationPermission {
+                        ReminderScheduler.saveAndApply(applicationContext, true, hour, minute)
+                        notifyJsReminderStatus(true, hour, minute)
+                    }
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun sendTestNotification() {
+            runOnUiThread {
+                withNotificationPermission {
+                    val sent = ReminderScheduler.checkAndNotify(applicationContext, isTest = true)
+                    webView.post {
+                        webView.evaluateJavascript(
+                            "window.onAndroidTestNotification && window.onAndroidTestNotification($sent);",
+                            null
+                        )
+                    }
+                }
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Edge-to-edge with proper status bar handling
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        window.statusBarColor = android.graphics.Color.parseColor("#0f172a")
+        val insetsController = WindowInsetsControllerCompat(window, window.decorView)
+        insetsController.isAppearanceLightStatusBars = false
+        insetsController.isAppearanceLightNavigationBars = false
 
-        webView = WebView(this)
-        webView.webViewClient = WebViewClient()
+        ReminderScheduler.ensureChannel(this)
+
+        webView = WebView(this).apply {
+            setBackgroundColor(Color.parseColor("#0f172a"))
+            webViewClient = WebViewClient()
+            webChromeClient = object : WebChromeClient() {
+                override fun onShowFileChooser(
+                    webView: WebView?,
+                    filePathCallback: ValueCallback<Array<Uri>>?,
+                    fileChooserParams: FileChooserParams?
+                ): Boolean {
+                    this@MainActivity.filePathCallback?.onReceiveValue(null)
+                    this@MainActivity.filePathCallback = filePathCallback
+                    val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = "*/*"
+                        putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/plain"))
+                    }
+                    return try {
+                        fileChooserLauncher.launch(intent)
+                        true
+                    } catch (_: Exception) {
+                        this@MainActivity.filePathCallback = null
+                        false
+                    }
+                }
+            }
+            addJavascriptInterface(AndroidBridge(), "AndroidBridge")
+        }
 
         val settings: WebSettings = webView.settings
         settings.javaScriptEnabled = true
@@ -29,15 +201,31 @@ class MainActivity : ComponentActivity() {
         settings.builtInZoomControls = false
         settings.displayZoomControls = false
 
+        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, windowInsets ->
+            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+            windowInsets
+        }
+
         setContentView(webView)
         webView.loadUrl("file:///android_asset/index.html")
-    }
 
-    override fun onBackPressed() {
-        if (webView.canGoBack()) {
-            webView.goBack()
-        } else {
-            super.onBackPressed()
-        }
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                webView.evaluateJavascript(
+                    "(function(){ return window.handleAndroidBack ? window.handleAndroidBack() : false; })()"
+                ) { result ->
+                    if (result == "true") {
+                        return@evaluateJavascript
+                    }
+                    if (webView.canGoBack()) {
+                        webView.goBack()
+                    } else {
+                        isEnabled = false
+                        onBackPressedDispatcher.onBackPressed()
+                    }
+                }
+            }
+        })
     }
 }
