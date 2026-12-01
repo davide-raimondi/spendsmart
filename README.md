@@ -1,7 +1,7 @@
 # 💸 SpendSmart — Spese in 1-Tap
 
 <p align="center">
-  <img src="app/src/main/assets/logo.png" alt="SpendSmart Logo" width="120" style="border-radius: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.3);" />
+  <img src="app/src/main/assets/logo.png" alt="SpendSmart Logo" width="120" style="border-radius: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);" />
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/davide23567/SpendSmart/raw/main/spendsmart.apk">
-    <img src="https://img.shields.io/badge/SCARICA%20APK-v1.1%20Android-38BDF8?style=for-the-badge&logo=android&logoColor=white" alt="Scarica APK SpendSmart" />
+    <img src="https://img.shields.io/badge/SCARICA%20APK-v1.1%20Android-0284C7?style=for-the-badge&logo=android&logoColor=white" alt="Scarica APK SpendSmart" />
   </a>
   <a href="https://www.instagram.com/davide.raimondi94">
     <img src="https://img.shields.io/badge/Instagram-@davide.raimondi94-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram Davide Raimondi" />
@@ -18,11 +18,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.1-38bdf8?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/Version-1.1-0284c7?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/Platform-Android%20%7C%20Web-blue?style=flat-square" alt="Platform" />
   <img src="https://img.shields.io/badge/Language-Kotlin%20%2F%20JavaScript-orange?style=flat-square" alt="Language" />
   <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-emerald?style=flat-square" alt="Privacy" />
-  <img src="https://img.shields.io/badge/UI-Dark%20Obsidian%20Glass-indigo?style=flat-square" alt="UI" />
+  <img src="https://img.shields.io/badge/UI-Sky%20Light%20%7C%20Obsidian%20Dark-indigo?style=flat-square" alt="UI" />
 </p>
 
 ---
@@ -43,16 +43,17 @@ Puoi installare subito **SpendSmart v1.1** sul tuo smartphone Android senza biso
 
 **SpendSmart** è un'applicazione Android ibrida, leggera e 100% offline-first progettata per semplificare la gestione finanziaria personale. Non richiede registrazione, non invia dati all'esterno ed è ottimizzata per gestire spese e scadenze in **1-tap**.
 
-Combina un'interfaccia moderna in **Glassmorphism** con un wrapper nativo **Android (Kotlin)** edge-to-edge dotato di notifiche locali giornaliere e backup su file.
+Combina un'interfaccia moderna in **Glassmorphism** con doppio tema **Sky Chiaro / Obsidian Scuro** e un wrapper nativo **Android (Kotlin)** edge-to-edge dotato di notifiche locali giornaliere e backup su file.
 
 ---
 
 ## ✨ Funzionalità Principali
 
 - ⚡ **1-Tap Action:** Segna una spesa come *Pagata* o *Da Pagare* con un solo tocco.
+- ☀️🌙 **Switch Tema Chiaro Sky / Scuro Obsidian:** Passa istantaneamente dal tema luminoso *Sky* al tema scuro *Obsidian* con un tocco nell'header (aggiornando anche status bar e barra di navigazione Android).
 - 🔔 **Notifiche Locali di Scadenza (Android):**
   - Promemoria giornaliero configurabile all'orario preferito dal pannello **⚙️ Impostazioni & Backup**.
-  - Avvisa automaticamente per le spese in scadenza oggi o già scadute (con ripristino automatico dopo il riavvio del dispositivo) e include un pulsante **Prova Notifica**.
+  - Avvisa automaticamente per le spese in scadenza oggi o già scadute (con ripristino automatico dopo il riavvio del dispositivo) e include un pulsante **🔔 Prova**.
 - 💰 **Budget Mensile & Saldo Rimanente:**
   - Imposta il tuo budget/entrate mensili direttamente dalla dashboard per monitorare in tempo reale il saldo rimanente o l'eventuale sforamento.
 - 🏷️ **Categorie, Note & Grafico Distribuzione:**
@@ -73,21 +74,13 @@ Combina un'interfaccia moderna in **Glassmorphism** con un wrapper nativo **Andr
 
 ---
 
-## 🎨 Design System
-
-- **Tema Scuro Obsidian Slate:** Palette su toni ardesia profondi (`#0f172a`) con accenti ciano elettrico (`#38bdf8`), verde smeraldo (`#10b981`) e ambra (`#f59e0b`).
-- **Glassmorphism:** Schede semitrasparenti (`backdrop-filter: blur(20px) saturate(180%)`), bordi luminosi e mesh ambientale animata.
-- **Edge-to-Edge Nativo:** Gestione completa degli inset di sistema (`WindowInsetsCompat`) e navigazione *Indietro* Android (`OnBackPressedDispatcher`) integrata con le modali dell'app.
-
----
-
 ## 🛠️ Architettura e Stack Tecnologico
 
 ### Frontend (Web Core)
-- **HTML5 / CSS3 / Vanilla JS (ES6+):** zero dipendenze esterne, caricamento istantaneo completamente offline.
+- **HTML5 / CSS3 / Vanilla JS (ES6+):** zero dipendenze esterne, caricamento istantaneo completamente offline, doppio tema CSS custom properties (`Sky Light` + `Obsidian Dark`).
 
 ### Applicazione Android (Kotlin)
-- **Single-Activity (`MainActivity.kt`):** `Android WebView` + `@JavascriptInterface` (`AndroidBridge`) per salvataggio nativo di file (`CreateDocument`), file picker (`ACTION_OPEN_DOCUMENT`), sincronizzazione dati e notifiche.
+- **Single-Activity (`MainActivity.kt`):** `Android WebView` + `@JavascriptInterface` (`AndroidBridge`) per tema dinamico, salvataggio nativo di file (`CreateDocument`), file picker (`ACTION_OPEN_DOCUMENT`), sincronizzazione dati e notifiche.
 - **Notifiche Locali:** `ReminderScheduler.kt`, `DueReminderEvaluator.kt`, `DueReminderReceiver.kt` e `BootReceiver.kt` basati su `AlarmManager` e `NotificationCompat`.
 - **Build System:** Gradle Kotlin DSL (`build.gradle.kts`) con Version Catalog (`gradle/libs.versions.toml`), `minSdk = 24`, `targetSdk = 36`.
 
@@ -103,11 +96,11 @@ SpendSmart/
 │   │   ├── main/
 │   │   │   ├── assets/                           # Interfaccia Web Core (100% offline)
 │   │   │   │   ├── index.html                    # Markup applicazione e modali
-│   │   │   │   ├── styles.css                    # Design System & Glassmorphism
+│   │   │   │   ├── styles.css                    # Design System Sky Light & Obsidian Dark
 │   │   │   │   ├── script.js                     # Logica di business, LocalStorage & Bridge
 │   │   │   │   └── logo.png                      # Logo ufficiale
 │   │   │   ├── java/com/example/spendsmart/      # Codice nativo Kotlin
-│   │   │   │   ├── MainActivity.kt               # WebView, Insets, Back Dispatcher & AndroidBridge
+│   │   │   │   ├── MainActivity.kt               # WebView, Insets, Tema, Back & AndroidBridge
 │   │   │   │   ├── ReminderScheduler.kt          # Gestione AlarmManager & NotificationChannel
 │   │   │   │   ├── DueReminderEvaluator.kt       # Calcolo scadenze giornaliere/arretrate
 │   │   │   │   ├── DueReminderReceiver.kt        # BroadcastReceiver notifiche giornaliere

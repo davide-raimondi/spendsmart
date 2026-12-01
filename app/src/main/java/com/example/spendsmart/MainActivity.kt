@@ -2,6 +2,7 @@ package com.example.spendsmart
 
 import android.Manifest
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -43,7 +44,8 @@ class MainActivity : ComponentActivity() {
     private val fileChooserLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val uris = if (result.resultCode == Activity.RESULT_OK) {
-                val uri = result.data?.data
+                val data = result.data
+                val uri = data?.data
                 if (uri != null) arrayOf(uri) else null
             } else {
                 null
@@ -78,6 +80,20 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+    private fun applySystemTheme(isDark: Boolean) {
+        val bgColor = Color.parseColor(if (isDark) "#0f172a" else "#f3f7fc")
+        @Suppress("DEPRECATION")
+        window.statusBarColor = bgColor
+        @Suppress("DEPRECATION")
+        window.navigationBarColor = bgColor
+        val insetsController = WindowInsetsControllerCompat(window, window.decorView)
+        insetsController.isAppearanceLightStatusBars = !isDark
+        insetsController.isAppearanceLightNavigationBars = !isDark
+        if (::webView.isInitialized) {
+            webView.setBackgroundColor(bgColor)
+        }
+    }
+
     private fun withNotificationPermission(action: () -> Unit) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val granted = ContextCompat.checkSelfPermission(
@@ -108,6 +124,17 @@ class MainActivity : ComponentActivity() {
             runOnUiThread {
                 pendingExportContent = content
                 createDocumentLauncher.launch(filename)
+            }
+        }
+
+        @JavascriptInterface
+        fun setTheme(isDark: Boolean) {
+            getSharedPreferences("spendsmart_prefs", Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean("theme_dark", isDark)
+                .apply()
+            runOnUiThread {
+                applySystemTheme(isDark)
             }
         }
 
@@ -159,14 +186,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        val insetsController = WindowInsetsControllerCompat(window, window.decorView)
-        insetsController.isAppearanceLightStatusBars = false
-        insetsController.isAppearanceLightNavigationBars = false
+        val savedDark = getSharedPreferences("spendsmart_prefs", Context.MODE_PRIVATE)
+            .getBoolean("theme_dark", false)
 
         ReminderScheduler.ensureChannel(this)
 
         webView = WebView(this).apply {
-            setBackgroundColor(Color.parseColor("#0f172a"))
             webViewClient = WebViewClient()
             webChromeClient = object : WebChromeClient() {
                 override fun onShowFileChooser(
@@ -192,6 +217,8 @@ class MainActivity : ComponentActivity() {
             }
             addJavascriptInterface(AndroidBridge(), "AndroidBridge")
         }
+
+        applySystemTheme(savedDark)
 
         val settings: WebSettings = webView.settings
         settings.javaScriptEnabled = true

@@ -97,6 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cancelBudgetBtn = document.getElementById('cancel-budget');
 
     // Backup & Settings Modal
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
     const openBackupBtn = document.getElementById('open-backup-btn');
     const backupModal = document.getElementById('backup-modal');
     const closeBackupBtn = document.getElementById('close-backup-btn');
@@ -183,6 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast(sent ? '🔔 Notifica di test inviata!' : '⚠️ Permesso notifiche non concesso', false);
     };
 
+    initTheme();
     initReminderSettingsUI();
     syncToAndroidBridge();
 
@@ -1169,6 +1171,35 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch {
                 // Ignore bridge sync issues on older devices
             }
+        }
+    }
+
+    function initTheme() {
+        const saved = localStorage.getItem('spendsmart_theme') || 'light';
+        applyTheme(saved === 'dark', false);
+
+        themeToggleBtn?.addEventListener('click', () => {
+            const isCurrentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            applyTheme(!isCurrentlyDark, true);
+        });
+    }
+
+    function applyTheme(isDark, showFeedback) {
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        localStorage.setItem('spendsmart_theme', isDark ? 'dark' : 'light');
+        if (themeToggleBtn) {
+            themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
+            themeToggleBtn.title = isDark ? 'Passa al tema Chiaro Sky' : 'Passa al tema Scuro Obsidian';
+        }
+        if (window.AndroidBridge && typeof window.AndroidBridge.setTheme === 'function') {
+            try {
+                window.AndroidBridge.setTheme(isDark);
+            } catch {
+                // Ignore
+            }
+        }
+        if (showFeedback) {
+            showToast(isDark ? '🌙 Tema Scuro Obsidian attivo' : '☀️ Tema Chiaro Sky attivo', false);
         }
     }
 
