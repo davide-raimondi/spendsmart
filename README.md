@@ -1,5 +1,7 @@
 # 💸 SpendSmart — Spese in 1-Tap
 
+*Offline-first Android expense tracker: monthly budget, recurring bills and due-date reminders in one tap. No account, no tracking.*
+
 <p align="center">
   <img src="app/src/main/assets/logo.png" alt="SpendSmart Logo" width="120" style="border-radius: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);" />
 </p>
@@ -151,3 +153,4 @@ Progettata e sviluppata da **Davide Raimondi**.
 ## 📄 Licenza
 
 Questo progetto è rilasciato sotto licenza [MIT](LICENSE).
+
